@@ -39,7 +39,7 @@ export function ScrollSection({ id, label, className, children }: ScrollSectionP
     <section
       ref={ref}
       id={id}
-      className={cn("relative overflow-x-clip", className)}
+      className={cn("relative", className)}
       style={{ perspective: 1200 }}
     >
       {label && (

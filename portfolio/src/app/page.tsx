@@ -8,6 +8,8 @@ import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import InterestsSection from "@/components/section/interests-section";
 import ProjectsSection from "@/components/section/projects-section";
+import { OrbitAvatar } from "@/components/fx/orbit-avatar";
+import { PerspectiveFloor } from "@/components/fx/perspective-floor";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -20,7 +22,8 @@ function educationPeriod(start: string, end: string) {
 export default function Page() {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
-      <section id="hero">
+      <section id="hero" className="relative">
+        <PerspectiveFloor />
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
@@ -60,10 +63,12 @@ export default function Page() {
               </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+              <OrbitAvatar>
+                <Avatar className="size-full border rounded-full shadow-lg ring-4 ring-muted">
+                  <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                  <AvatarFallback>{DATA.initials}</AvatarFallback>
+                </Avatar>
+              </OrbitAvatar>
             </BlurFade>
           </div>
         </div>

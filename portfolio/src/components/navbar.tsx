@@ -1,3 +1,5 @@
+"use client";
+
 import { ModeToggle } from "@/components/mode-toggle";
 import {
   Tooltip,
@@ -6,7 +8,52 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
+import {
+  motion,
+  motionValue,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { createContext, useContext, useRef, type ReactNode } from "react";
 
+// Hovering the dock enlarges nearby items, like the original magnifying dock.
+// Scale is a transform, so layout and centring never shift.
+const MAGNIFICATION = 1.5;
+const MAGNIFY_DISTANCE = 110;
+
+const DockPointerContext = createContext<MotionValue<number> | null>(null);
+const FALLBACK_POINTER = motionValue(Infinity);
+
+function MagnifyItem({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const mouseX = useContext(DockPointerContext) ?? FALLBACK_POINTER;
+  const reduce = useReducedMotion();
+
+  const distance = useTransform(mouseX, (x) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return Infinity;
+    return x - (rect.left + rect.width / 2);
+  });
+  const target = useTransform(
+    distance,
+    [-MAGNIFY_DISTANCE, 0, MAGNIFY_DISTANCE],
+    [1, MAGNIFICATION, 1]
+  );
+  const scale = useSpring(target, { mass: 0.1, stiffness: 170, damping: 16 });
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ scale: reduce ? 1 : scale }}
+      className="flex shrink-0 items-center justify-center will-change-transform"
+    >
+      {children}
+    </motion.div>
+  );
+}
 // Each item is a fixed circle that centres its icon. Sizes step up on larger screens.
 const ITEM_CLASS =
   "glass-dock-item relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-white/75 hover:text-white sm:size-12";
@@ -18,14 +65,20 @@ const TOOLTIP_CLASS =
 const SEPARATOR_CLASS = "mx-0.5 h-5 w-px shrink-0 self-center bg-white/15 sm:h-6";
 
 export default function Navbar() {
+  const mouseX = useMotionValue(Infinity);
   const socials = Object.entries(DATA.contact.social).filter(
     ([, social]) => social.navbar
   );
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <DockPointerContext.Provider value={mouseX}>
       <nav
         aria-label="Primary"
+        onPointerMove={(e) => {
+          if (e.pointerType === "mouse") mouseX.set(e.clientX);
+        }}
+        onPointerLeave={() => mouseX.set(Infinity)}
         className="liquid-glass pointer-events-auto relative flex max-w-full items-center gap-1 p-1.5 sm:gap-1.5 sm:p-2"
       >
         <span aria-hidden className="glass-hover" />
@@ -33,7 +86,8 @@ export default function Navbar() {
         {DATA.navbar.map((item) => {
           const isExternal = item.href.startsWith("http");
           return (
-            <Tooltip key={item.href}>
+            <MagnifyItem key={item.href}>
+            <Tooltip>
               <TooltipTrigger asChild>
                 <a
                   href={item.href}
@@ -50,6 +104,7 @@ export default function Navbar() {
                 <TooltipArrow className="fill-primary" />
               </TooltipContent>
             </Tooltip>
+            </MagnifyItem>
           );
         })}
 
@@ -59,7 +114,8 @@ export default function Navbar() {
           const isExternal = social.url.startsWith("http");
           const IconComponent = social.icon;
           return (
-            <Tooltip key={`social-${name}-${index}`}>
+            <MagnifyItem key={`social-${name}-${index}`}>
+            <Tooltip>
               <TooltipTrigger asChild>
                 <a
                   href={social.url}
@@ -76,11 +132,13 @@ export default function Navbar() {
                 <TooltipArrow className="fill-primary" />
               </TooltipContent>
             </Tooltip>
+            </MagnifyItem>
           );
         })}
 
         <span aria-hidden className={SEPARATOR_CLASS} />
 
+        <MagnifyItem>
         <Tooltip>
           <TooltipTrigger asChild>
             <div className={ITEM_CLASS}>
@@ -92,7 +150,9 @@ export default function Navbar() {
             <TooltipArrow className="fill-primary" />
           </TooltipContent>
         </Tooltip>
+        </MagnifyItem>
       </nav>
+      </DockPointerContext.Provider>
     </div>
   );
 }

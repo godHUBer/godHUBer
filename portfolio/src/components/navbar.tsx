@@ -56,7 +56,7 @@ function MagnifyItem({ children }: { children: ReactNode }) {
 }
 // Each item is a fixed circle that centres its icon. Sizes step up on larger screens.
 const ITEM_CLASS =
-  "glass-dock-item relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-white/75 hover:text-white sm:size-12";
+  "glass-dock-item relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-white/75 hover:text-white min-[380px]:size-10 sm:size-12";
 const ICON_CLASS = "size-5 object-contain sm:size-6";
 
 const TOOLTIP_CLASS =

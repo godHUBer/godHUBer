@@ -30,12 +30,12 @@ export default function Page() {
             <div className="gap-2 flex flex-col order-2 md:order-1">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="font-display text-5xl font-semibold leading-[0.95] tracking-tighter sm:text-7xl xl:text-8xl"
+                className="font-display text-4xl font-semibold leading-[0.95] tracking-tighter sm:text-6xl xl:text-8xl"
                 yOffset={8}
                 text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
               />
               <BlurFadeText
-                className="text-muted-foreground max-w-3xl text-xl leading-relaxed md:text-2xl"
+                className="text-muted-foreground max-w-3xl text-lg leading-relaxed sm:text-xl md:text-2xl"
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />

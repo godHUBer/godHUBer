@@ -118,13 +118,20 @@
 @layer base {
   /* Scale the whole UI with the viewport so the type reads larger on big screens */
   html {
-    font-size: clamp(17px, 0.35vw + 14px, 22px);
+    font-size: clamp(16px, 0.35vw + 14px, 22px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,
   h2,
   h3,
   h4 {
+    overflow-wrap: break-word;
     font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.02em;

@@ -2,12 +2,10 @@
 
 import {
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
@@ -122,6 +120,8 @@ export function CustomCursor() {
   );
 }
 
+const SPOTLIGHT_SIZE = 560;
+
 /** Soft light that follows the pointer across the whole viewport. */
 export function Spotlight() {
   const enabled = useCustomCursorEnabled();
@@ -129,15 +129,12 @@ export function Spotlight() {
   const y = useMotionValue(-1000);
   const sx = useSpring(x, { stiffness: 120, damping: 24 });
   const sy = useSpring(y, { stiffness: 120, damping: 24 });
-  const left = useTransform(sx, (v) => `${v}px`);
-  const top = useTransform(sy, (v) => `${v}px`);
-  const background = useMotionTemplate`radial-gradient(520px circle at ${left} ${top}, color-mix(in oklab, var(--foreground) 8%, transparent), transparent 70%)`;
 
   useEffect(() => {
     if (!enabled) return;
     const move = (e: PointerEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
+      x.set(e.clientX - SPOTLIGHT_SIZE / 2);
+      y.set(e.clientY - SPOTLIGHT_SIZE / 2);
     };
     window.addEventListener("pointermove", move);
     return () => window.removeEventListener("pointermove", move);
@@ -145,11 +142,20 @@ export function Spotlight() {
 
   if (!enabled) return null;
 
+  // Small fixed element moved with transforms only, so pointer movement
+  // never repaints or re-rasterises a full-screen layer.
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[1]"
-      style={{ background }}
+      className="pointer-events-none fixed left-0 top-0 z-[1] rounded-full"
+      style={{
+        width: SPOTLIGHT_SIZE,
+        height: SPOTLIGHT_SIZE,
+        x: sx,
+        y: sy,
+        background:
+          "radial-gradient(circle, color-mix(in oklab, var(--foreground) 8%, transparent), transparent 70%)",
+      }}
     />
   );
 }

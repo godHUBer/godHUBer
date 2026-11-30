@@ -272,40 +272,45 @@
   to { background-position: 0 44px; }
 }
 
-.fx-ring {
-  position: absolute;
-  inset: -16px;
-  border-radius: 9999px;
-  border: 1px dashed var(--muted-foreground);
-  opacity: 0.6;
-  pointer-events: none;
-  transform-style: preserve-3d;
+/* Shiny gold halo around the avatar */
+.fx-gold,
+.fx-gold::after {
+  padding: 3px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
-.fx-ring-a { transform: rotateX(72deg); animation: fx-spin 9s linear infinite; }
-.fx-ring-b { transform: rotateY(72deg) rotateZ(30deg); animation: fx-spin 13s linear infinite reverse; }
-.fx-ring-c { transform: rotateX(58deg) rotateY(-35deg); animation: fx-spin 17s linear infinite; }
-
-.fx-dot {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  border-radius: 9999px;
-  background: var(--primary);
-  box-shadow: 0 0 10px var(--primary);
+.fx-gold {
+  background: conic-gradient(
+    from 0deg,
+    #7a5a14, #f8e7a0 10%, #c99a24 22%, #fff6cf 34%, #94691a 46%,
+    #f1d77a 58%, #b8862a 70%, #fff3c4 82%, #7a5a14
+  );
+  box-shadow: 0 0 22px -2px rgba(230, 180, 60, 0.6), inset 0 0 8px rgba(255, 240, 180, 0.4);
 }
 
-@keyframes fx-spin {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
+.fx-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 78%,
+    rgba(255, 255, 255, 0.95) 86%,
+    transparent 94%
+  );
+  animation: fx-glint 3.2s linear infinite;
+}
+
+@keyframes fx-glint {
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-floor,
-  .fx-ring {
+  .fx-gold::after {
     animation: none;
   }
 }

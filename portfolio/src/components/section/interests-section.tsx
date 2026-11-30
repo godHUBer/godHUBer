@@ -14,10 +14,10 @@ export default function InterestsSection() {
             <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
           </div>
           <div className="flex flex-col gap-y-3 items-center justify-center">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
+            <h2 className="font-display text-4xl font-semibold tracking-tighter sm:text-6xl text-center">
               Away from the keyboard
             </h2>
-            <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
+            <p className="text-muted-foreground text-lg md:text-xl leading-relaxed text-balance text-center max-w-3xl">
               Coding takes up a lot of my time, but these are the things I
               enjoy just as much.
             </p>
@@ -32,8 +32,8 @@ export default function InterestsSection() {
                 </div>
               </TimelineConnectItem>
               <div className="flex flex-1 flex-col justify-start gap-1 min-w-0">
-                <h3 className="font-semibold leading-none">{interest.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed wrap-break-word">
+                <h3 className="font-display text-xl font-semibold leading-none">{interest.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed wrap-break-word">
                   {interest.description}
                 </p>
               </div>

@@ -25,13 +25,13 @@ export default function ProjectsSection() {
                         />
                     </div>
                     <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Check out my latest work</h2>
-                        <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
+                        <h2 className="font-display text-4xl font-semibold tracking-tighter sm:text-6xl text-center">Check out my latest work</h2>
+                        <p className="text-muted-foreground text-lg md:text-xl leading-relaxed text-balance text-center max-w-3xl">
                             A shared whiteboard on the web and a mouse-turned-steering-wheel for Windows — two very different problems, both fun to build. Everything is open on GitHub.
                         </p>
                     </div>
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 w-full auto-rows-fr">
                     {DATA.projects.map((project, id) => (
                         <BlurFade
                             key={project.title}

@@ -7,7 +7,7 @@ const linkClass =
 
 export default function ContactSection() {
   return (
-    <div className="border rounded-xl p-8 sm:p-14 relative">
+    <div className="border rounded-xl p-5 sm:p-14 relative">
       <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
         <span className="text-background text-sm font-medium">Contact</span>
       </div>
@@ -25,10 +25,10 @@ export default function ContactSection() {
         />
       </div>
       <div className="relative flex flex-col items-center gap-6 text-center">
-        <h2 className="font-display text-5xl font-semibold tracking-tighter sm:text-8xl">
+        <h2 className="font-display text-4xl font-semibold tracking-tighter sm:text-8xl">
           Get in Touch
         </h2>
-        <p className="mx-auto max-w-2xl text-lg md:text-xl text-muted-foreground text-balance">
+        <p className="mx-auto max-w-2xl text-base text-muted-foreground text-balance break-words sm:text-lg md:text-xl">
           Want to talk about a project, an idea, or just say hi? Send me an
           email at{" "}
           <a href={`mailto:${DATA.contact.email}`} className={linkClass}>
@@ -57,7 +57,7 @@ export default function ContactSection() {
               aria-label={name}
               title={name}
               data-cursor={name}
-              className="size-14 flex items-center justify-center rounded-full border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="size-12 sm:size-14 flex items-center justify-center rounded-full border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             >
               <social.icon className="size-6" />
             </a>

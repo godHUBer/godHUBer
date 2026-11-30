@@ -46,7 +46,7 @@ export function ScrollSection({ id, label, className, children }: ScrollSectionP
         <motion.span
           aria-hidden
           style={{ x: reduce ? 0 : labelX }}
-          className="pointer-events-none absolute -top-[0.2em] left-0 -z-10 select-none whitespace-nowrap font-display text-[clamp(4rem,15vw,13rem)] font-semibold leading-none text-foreground/[0.05]"
+          className="pointer-events-none absolute -top-[0.2em] left-0 -z-10 select-none whitespace-nowrap font-display text-[clamp(2.5rem,15vw,13rem)] font-semibold leading-none text-foreground/[0.05]"
         >
           {label}
         </motion.span>

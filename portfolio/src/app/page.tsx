@@ -10,6 +10,7 @@ import InterestsSection from "@/components/section/interests-section";
 import ProjectsSection from "@/components/section/projects-section";
 import { OrbitAvatar } from "@/components/fx/orbit-avatar";
 import { PerspectiveFloor } from "@/components/fx/perspective-floor";
+import { ScrollSection } from "@/components/fx/scroll-section";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -22,19 +23,19 @@ function educationPeriod(start: string, end: string) {
 export default function Page() {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
-      <section id="hero" className="relative">
+      <ScrollSection id="hero">
         <PerspectiveFloor />
-        <div className="mx-auto w-full max-w-2xl space-y-8">
+        <div className="w-full space-y-10">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
             <div className="gap-2 flex flex-col order-2 md:order-1">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
+                className="font-display text-5xl font-semibold leading-[0.95] tracking-tighter sm:text-7xl xl:text-8xl"
                 yOffset={8}
                 text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
               />
               <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
+                className="text-muted-foreground max-w-3xl text-xl leading-relaxed md:text-2xl"
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />
@@ -72,27 +73,27 @@ export default function Page() {
             </BlurFade>
           </div>
         </div>
-      </section>
-      <section id="about">
+      </ScrollSection>
+      <ScrollSection id="about" label="About">
         <div className="flex min-h-0 flex-col gap-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold">About</h2>
+            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">About</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+            <div className="prose prose-lg max-w-3xl text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
               <Markdown>
                 {DATA.summary}
               </Markdown>
             </div>
           </BlurFade>
         </div>
-      </section>
-      <section id="education">
+      </ScrollSection>
+      <ScrollSection id="education" label="Education">
         <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
+            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">Education</h2>
           </BlurFade>
-          <div className="flex flex-col gap-8">
+          <div className="grid gap-8 md:grid-cols-2">
             {DATA.education.map((education, index) => {
               const period = educationPeriod(education.start, education.end);
               return (
@@ -104,6 +105,7 @@ export default function Page() {
                     href={education.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor="Visit"
                     className="flex items-center gap-x-3 justify-between group"
                   >
                     <div className="flex items-center gap-x-3 flex-1 min-w-0">
@@ -139,39 +141,39 @@ export default function Page() {
             })}
           </div>
         </div>
-      </section>
-      <section id="skills">
+      </ScrollSection>
+      <ScrollSection id="skills" label="Skills">
         <div className="flex min-h-0 flex-col gap-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
+            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">Skills</h2>
           </BlurFade>
           <div className="flex flex-wrap gap-2">
             {DATA.skills.map((skill, id) => (
               <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
+                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-11 w-fit px-5 flex items-center gap-2">
                   {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
+                  <span className="text-foreground text-base font-medium">{skill.name}</span>
                 </div>
               </BlurFade>
             ))}
           </div>
         </div>
-      </section>
-      <section id="projects">
+      </ScrollSection>
+      <ScrollSection id="projects" label="Projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
         </BlurFade>
-      </section>
-      <section id="interests">
+      </ScrollSection>
+      <ScrollSection id="interests" label="Interests">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
           <InterestsSection />
         </BlurFade>
-      </section>
-      <section id="contact">
+      </ScrollSection>
+      <ScrollSection id="contact" label="Contact">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>
           <ContactSection />
         </BlurFade>
-      </section>
+      </ScrollSection>
     </main>
   );
 }

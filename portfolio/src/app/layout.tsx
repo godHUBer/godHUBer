@@ -6,8 +6,17 @@ import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { CustomCursor, ScrollProgress, Spotlight } from "@/components/fx/cursor-fx";
+
+const clashDisplay = localFont({
+  src: "../../public/fonts/ClashDisplay-Semibold.ttf",
+  weight: "600",
+  variable: "--font-clash",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -50,25 +59,31 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
+          "min-h-screen bg-background font-sans antialiased relative overflow-x-clip",
           GeistSans.variable,
-          GeistMono.variable
+          GeistMono.variable,
+          clashDisplay.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+            <div className="pointer-events-none fixed inset-0 z-0">
               <FlickeringGrid
                 className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
+                squareSize={4}
+                gridGap={6}
                 style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+                  maskImage:
+                    "radial-gradient(ellipse at center, black 35%, transparent 85%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse at center, black 35%, transparent 85%)",
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <Spotlight />
+            <ScrollProgress />
+            <CustomCursor />
+            <div className="relative z-10 w-full px-5 sm:px-8 lg:px-16 2xl:px-24 py-12 pb-28 sm:py-20">
               {children}
             </div>
             <Navbar />

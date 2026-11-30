@@ -234,3 +234,60 @@
   }
 
 }
+/* ---------- Experimental 3D effects (see src/components/fx) ---------- */
+
+.fx-floor {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: rotateX(64deg);
+  transform-origin: 50% 0;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 70%);
+  mask-image: linear-gradient(to bottom, transparent 10%, black 70%);
+  animation: fx-floor-scroll 5s linear infinite;
+}
+
+@keyframes fx-floor-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 44px; }
+}
+
+.fx-ring {
+  position: absolute;
+  inset: -16px;
+  border-radius: 9999px;
+  border: 1px dashed var(--muted-foreground);
+  opacity: 0.6;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.fx-ring-a { transform: rotateX(72deg); animation: fx-spin 9s linear infinite; }
+.fx-ring-b { transform: rotateY(72deg) rotateZ(30deg); animation: fx-spin 13s linear infinite reverse; }
+.fx-ring-c { transform: rotateX(58deg) rotateY(-35deg); animation: fx-spin 17s linear infinite; }
+
+.fx-dot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+@keyframes fx-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-floor,
+  .fx-ring {
+    animation: none;
+  }
+}

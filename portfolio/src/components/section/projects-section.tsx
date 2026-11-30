@@ -1,5 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
+import { TiltCard } from "@/components/fx/tilt-card";
+import { Reveal3D } from "@/components/fx/reveal-3d";
 import { DATA } from "@/data/resume";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -36,6 +38,8 @@ export default function ProjectsSection() {
                             delay={BLUR_FADE_DELAY * 12 + id * 0.05}
                             className="h-full"
                         >
+                            <Reveal3D className="h-full" delay={id * 0.08}>
+                            <TiltCard className="h-full" maxTilt={7}>
                             <ProjectCard
                                 href={project.href}
                                 key={project.title}
@@ -47,6 +51,8 @@ export default function ProjectsSection() {
                                 video={project.video}
                                 links={project.links}
                             />
+                            </TiltCard>
+                            </Reveal3D>
                         </BlurFade>
                     ))}
                 </div>

@@ -13,7 +13,13 @@ interface FlickeringGridProps extends React.HTMLAttributes<HTMLDivElement> {
   height?: number
   className?: string
   maxOpacity?: number
+  /** Cap the canvas pixel density to save memory (1 = no retina backing store). */
+  maxDpr?: number
+  /** Redraw rate. Lower values use far less CPU and GPU. */
+  fps?: number
 }
+
+const OPACITY_LEVELS = 20
 
 export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
   squareSize = 4,
@@ -24,6 +30,8 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
   height,
   className,
   maxOpacity = 0.3,
+  maxDpr = 2,
+  fps = 60,
   ...props
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -96,7 +104,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
   const setupCanvas = useCallback(
     (canvas: HTMLCanvasElement, width: number, height: number) => {
-      const dpr = window.devicePixelRatio || 1
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = `${width}px`
@@ -111,7 +119,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
       return { cols, rows, squares, dpr }
     },
-    [squareSize, gridGap, maxOpacity]
+    [squareSize, gridGap, maxOpacity, maxDpr]
   )
 
   const updateSquares = useCallback(
@@ -125,6 +133,16 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     [flickerChance, maxOpacity]
   )
 
+  // Precompute a fixed set of colour strings instead of building one per square per frame.
+  const styles = useMemo(
+    () =>
+      Array.from(
+        { length: OPACITY_LEVELS },
+        (_, level) => `${memoizedColor}${((level / (OPACITY_LEVELS - 1)) * maxOpacity).toFixed(3)})`
+      ),
+    [memoizedColor, maxOpacity]
+  )
+
   const drawGrid = useCallback(
     (
       ctx: CanvasRenderingContext2D,
@@ -136,13 +154,11 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       dpr: number
     ) => {
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = "transparent"
-      ctx.fillRect(0, 0, width, height)
 
       for (let i = 0; i < cols; i++) {
         for (let j = 0; j < rows; j++) {
-          const opacity = squares[i * rows + j]
-          ctx.fillStyle = `${memoizedColor}${opacity})`
+          const level = Math.round((squares[i * rows + j] / maxOpacity) * (OPACITY_LEVELS - 1))
+          ctx.fillStyle = styles[level]
           ctx.fillRect(
             i * (squareSize + gridGap) * dpr,
             j * (squareSize + gridGap) * dpr,
@@ -152,7 +168,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
         }
       }
     },
-    [memoizedColor, squareSize, gridGap]
+    [styles, squareSize, gridGap, maxOpacity]
   )
 
   useEffect(() => {
@@ -176,10 +192,15 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     updateCanvasSize()
 
     let lastTime = 0
+    const frameInterval = 1000 / fps
     const animate = (time: number) => {
       if (!isInView) return
+      if (time - lastTime < frameInterval) {
+        animationFrameId = requestAnimationFrame(animate)
+        return
+      }
 
-      const deltaTime = (time - lastTime) / 1000
+      const deltaTime = Math.min((time - lastTime) / 1000, 0.1)
       lastTime = time
 
       updateSquares(gridParams.squares, deltaTime)
@@ -219,7 +240,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
     }
-  }, [setupCanvas, updateSquares, drawGrid, width, height, isInView])
+  }, [setupCanvas, updateSquares, drawGrid, width, height, isInView, fps])
 
   return (
     <div

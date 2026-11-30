@@ -118,7 +118,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: `${BASE_PATH}/projects/scratchpad.png`,
+      image: `${BASE_PATH}/projects/scratchpad.webp`,
       video: "",
     },
     {
@@ -142,7 +142,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: `${BASE_PATH}/projects/mouse-steering.png`,
+      image: `${BASE_PATH}/projects/mouse-steering.webp`,
       video: "",
     },
   ],

@@ -16,6 +16,8 @@ export default function ContactSection() {
           className="h-full w-full"
           squareSize={2}
           gridGap={2}
+          maxDpr={1}
+          fps={24}
           style={{
             maskImage: "linear-gradient(to bottom, black, transparent)",
             WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",

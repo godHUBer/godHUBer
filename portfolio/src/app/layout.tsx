@@ -72,6 +72,8 @@ export default function RootLayout({
                 className="h-full w-full"
                 squareSize={4}
                 gridGap={6}
+                maxDpr={1}
+                fps={24}
                 style={{
                   maskImage:
                     "radial-gradient(ellipse at center, black 35%, transparent 85%)",

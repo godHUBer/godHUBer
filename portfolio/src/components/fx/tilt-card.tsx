@@ -73,7 +73,7 @@ export function TiltCard({
         transformPerspective: 900,
         transformStyle: "preserve-3d",
       }}
-      className={cn("group relative will-change-transform", className)}
+      className={cn("group relative", className)}
     >
       {children}
       {glare && !reduce && (

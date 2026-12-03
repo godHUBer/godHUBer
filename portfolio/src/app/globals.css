@@ -170,6 +170,12 @@
     @apply content-none!;
   }
 
+  /* Long inline code (identifiers, paths) has no break opportunities, so let it
+     wrap. Code inside a <pre> is left alone: that scrolls in its own box. */
+  .prose :where(code):not(:where(pre *)) {
+    @apply wrap-anywhere;
+  }
+
   .prose h1 {
     @apply text-2xl! font-semibold! tracking-tight! leading-tight!;
   }
@@ -194,8 +200,10 @@
     @apply text-base! font-medium! tracking-tight! leading-tight!;
   }
 
+  /* Long URLs and email addresses have no break opportunities either. */
   .prose a {
     @apply text-primary underline underline-offset-4;
+    overflow-wrap: anywhere;
   }
 
   .prose blockquote {

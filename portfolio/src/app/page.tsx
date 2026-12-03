@@ -44,7 +44,7 @@ export default function Page() {
                   href={DATA.locationLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -128,10 +128,17 @@ export default function Page() {
                         <div className="font-sans text-sm text-muted-foreground">
                           {education.degree}
                         </div>
+                        {/* Narrow columns: the period sits under the degree so the
+                            school and degree get the full width. */}
+                        {period && (
+                          <div className="text-xs tabular-nums text-muted-foreground lg:hidden">
+                            {period}
+                          </div>
+                        )}
                       </div>
                     </div>
                     {period && (
-                      <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                      <div className="hidden lg:flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
                         <span>{period}</span>
                       </div>
                     )}

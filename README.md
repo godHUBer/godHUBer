@@ -3,6 +3,7 @@
 <img src="assets/about-me.svg" width="100%" alt="Fushiwara_codes — Initial D fan animation of Takumi’s AE86 taking the Mount Akina gutter" />
 
 **I’m a programmer who loves C, writes more Python, and can talk astronomy for hours.**
+**[Click for my portfolio website.](https://godhuber.github.io/godHUBer/)**
 
 [![Explore WebSeed](https://img.shields.io/badge/PROJECT-WebSeed-ffc09e?style=for-the-badge&labelColor=152338)](https://github.com/godHUBer/webseed)
 ![Hydration: I drink water](https://img.shields.io/badge/STATUS-I_drink_water-addbd7?style=for-the-badge&labelColor=152338)

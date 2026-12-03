@@ -16,8 +16,8 @@ export function ModeToggle({ className }: { className?: string }) {
       className={cn(className)}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
-      <SunIcon className="h-full w-full" />
-      <MoonIcon className="hidden h-full w-full" />
+      <SunIcon className="size-5 sm:size-6" />
+      <MoonIcon className="hidden size-5 sm:size-6" />
     </Button>
   );
 }

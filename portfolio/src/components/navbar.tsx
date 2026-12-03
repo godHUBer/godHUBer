@@ -62,7 +62,10 @@ const ICON_CLASS = "size-5 object-contain sm:size-6";
 const TOOLTIP_CLASS =
   "rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]";
 
-const SEPARATOR_CLASS = "mx-0.5 h-5 w-px shrink-0 self-center bg-white/15 sm:h-6";
+// Gaps and separator margins tighten below 380px so all seven items still fit
+// inside the pill on a 320px screen.
+const SEPARATOR_CLASS =
+  "mx-0 h-5 w-px shrink-0 self-center bg-white/15 min-[380px]:mx-0.5 sm:h-6";
 
 export default function Navbar() {
   const mouseX = useMotionValue(Infinity);
@@ -79,7 +82,7 @@ export default function Navbar() {
           if (e.pointerType === "mouse") mouseX.set(e.clientX);
         }}
         onPointerLeave={() => mouseX.set(Infinity)}
-        className="liquid-glass pointer-events-auto relative flex max-w-full items-center gap-1 p-1.5 sm:gap-1.5 sm:p-2"
+        className="liquid-glass pointer-events-auto relative flex max-w-full items-center gap-0.5 p-1.5 min-[380px]:gap-1 sm:gap-1.5 sm:p-2"
       >
         <span aria-hidden className="glass-hover" />
 
@@ -142,7 +145,8 @@ export default function Navbar() {
         <Tooltip>
           <TooltipTrigger asChild>
             <div className={ITEM_CLASS}>
-              <ModeToggle className="size-5 cursor-pointer text-white/75 hover:bg-transparent hover:text-white hover:no-underline sm:size-6" />
+              {/* Fills the dock item so the whole circle is the tap target, not just the icon. */}
+              <ModeToggle className="size-full cursor-pointer text-white/75 hover:bg-transparent hover:text-white hover:no-underline" />
             </div>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={10} className={TOOLTIP_CLASS}>

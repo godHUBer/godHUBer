@@ -67,28 +67,48 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
     }
   };
 
+  const copyButton = (className: string) => (
+    <Button
+      onClick={handleCopy}
+      variant="outline"
+      size="icon"
+      className={cn(
+        "text-primary cursor-pointer rounded-md border border-border shadow-none",
+        className
+      )}
+      aria-label="Copy code"
+    >
+      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+    </Button>
+  );
+
   return (
     <div className="group relative rounded-xl overflow-hidden border border-border">
+      {/* Below lg the button gets its own bar, so it never covers the first
+          line of code the way an overlay would on a touch screen. */}
+      <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/50 px-3 py-0.5 lg:hidden">
+        <span className="min-w-0 truncate text-xs font-medium text-foreground">
+          {title}
+        </span>
+        {copyButton("size-11 shrink-0")}
+      </div>
       <pre
         ref={preRef}
         {...props}
         className={cn("p-0! m-0! overflow-x-auto", props.className)}
       >
         {title && (
-          <div className="p-3 text-xs font-medium border-b border-border rounded-t-xl bg-muted/50 text-foreground">
+          <div className="hidden p-3 text-xs font-medium border-b border-border rounded-t-xl bg-muted/50 text-foreground lg:block">
             {title}
           </div>
         )}
 
-        <Button
-          onClick={handleCopy}
-          variant="outline"
-          size="icon"
-          className={cn("absolute size-8 text-primary cursor-pointer right-3 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity rounded-md border border-border shadow-none", title ? "top-13" : "top-3", props.className)}
-          aria-label="Copy code"
-        >
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        </Button>
+        {copyButton(
+          cn(
+            "absolute right-3 hidden size-8 opacity-0 transition-opacity lg:flex lg:group-hover:opacity-100 lg:focus-visible:opacity-100",
+            title ? "top-13" : "top-3"
+          )
+        )}
         {html && (
           <div className="p-3">
             <code

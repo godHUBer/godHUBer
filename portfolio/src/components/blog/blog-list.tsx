@@ -83,24 +83,24 @@ export default function BlogList({ page }: { page: number }) {
                   {pagination.hasPreviousPage ? (
                     <Link
                       href={pagination.page - 1 === 1 ? "/blog/" : `/blog/page/${pagination.page - 1}/`}
-                      className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="h-11 w-fit px-4 sm:h-8 sm:px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Previous
                     </Link>
                   ) : (
-                    <span className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
+                    <span className="h-11 w-fit px-4 sm:h-8 sm:px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
                       Previous
                     </span>
                   )}
                   {pagination.hasNextPage ? (
                     <Link
                       href={`/blog/page/${pagination.page + 1}/`}
-                      className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="h-11 w-fit px-4 sm:h-8 sm:px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Next
                     </Link>
                   ) : (
-                    <span className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
+                    <span className="h-11 w-fit px-4 sm:h-8 sm:px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
                       Next
                     </span>
                   )}

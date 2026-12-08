@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - arena/a951616d-godhuber
     paths:
       - ".github/workflows/snake.yml"
 

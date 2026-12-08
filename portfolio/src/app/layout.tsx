@@ -9,7 +9,8 @@ import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import { CustomCursor, ScrollProgress, Spotlight } from "@/components/fx/cursor-fx";
+import { ScrollProgress, Spotlight } from "@/components/fx/cursor-fx";
+import { LightDropCursor } from "@/components/fx/light-drop-cursor";
 
 const clashDisplay = localFont({
   src: "../../public/fonts/ClashDisplay-Semibold.ttf",
@@ -84,7 +85,7 @@ export default function RootLayout({
             </div>
             <Spotlight />
             <ScrollProgress />
-            <CustomCursor />
+            <LightDropCursor />
             <div className="relative z-10 w-full px-5 sm:px-8 lg:px-16 2xl:px-24 py-12 pb-28 sm:py-20">
               {children}
             </div>

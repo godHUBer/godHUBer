@@ -11,7 +11,7 @@ const drop = createLightDrop({
   area: "#hero", // element, selector, or omit for the whole document body
   size: 12,
   tail: 3,
-  follow: 27,
+  follow: 80,
   wobble: 0.5,
   line: 2.6,
   halo: 0.2,

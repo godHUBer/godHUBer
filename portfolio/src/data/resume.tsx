@@ -92,6 +92,29 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "Site Shelf",
+      href: "https://github.com/godHUBer/site-shelf",
+      dates: "December 2026",
+      active: true,
+      description:
+        "A privacy-conscious Chromium browser extension for keeping favorite websites close at hand. Save sites from the current tab, organize them into groups, pin favorites, and quickly search from a polished popup or an on-page shelf. Your collection stays local in the browser profile, with JSON import and export for backups.",
+      technologies: [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Chrome Extension Manifest V3",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/godHUBer/site-shelf",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+    {
       title: "Scratchpad",
       href: "https://godhuber.github.io/Scratchpad/",
       dates: "November 2026",

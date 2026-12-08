@@ -20,7 +20,7 @@
 
 ## `02 / Under the hood`
 
-![GitHub contribution graph animation](https://raw.githubusercontent.com/godHUBer/godHUBer/output/github-contribution-grid-snake.svg)
+![GitHub contribution graph animation](https://raw.githubusercontent.com/godHUBer/godHUBer/output/github-contribution-grid-snake-dark.svg)
 
 ![C](https://img.shields.io/badge/C-favorite-ffc09e?style=flat-square&labelColor=152338) ![Python](https://img.shields.io/badge/Python-most_used-addbd7?style=flat-square&labelColor=152338) ![C++](https://img.shields.io/badge/C%2B%2B-certified-c7bce8?style=flat-square&labelColor=152338) ![Linux](https://img.shields.io/badge/Linux-distro_hopper-addbd7?style=flat-square&logo=linux&labelColor=152338)
 

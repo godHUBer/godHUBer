@@ -27,7 +27,7 @@ export default function ProjectsSection() {
                     <div className="flex flex-col gap-y-3 items-center justify-center">
                         <h2 className="font-display text-4xl font-semibold tracking-tighter sm:text-6xl text-center">Check out my latest work</h2>
                         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed text-balance text-center max-w-3xl">
-                            A shared whiteboard on the web and a mouse-turned-steering-wheel for Windows — two very different problems, both fun to build. Everything is open on GitHub.
+                            A privacy-minded browser extension, a shared whiteboard, and a mouse-turned-steering-wheel for Windows — very different problems, all fun to build. Everything is open on GitHub.
                         </p>
                     </div>
                 </div>

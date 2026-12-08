@@ -330,11 +330,13 @@
   }
 }
 
-/* Custom cursor replaces the native one on fine pointers (see CustomCursor) */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
-}
+/* The WebGL light drop hides the native pointer except where text entry needs it. */
+.light-drop-hide-cursor,
+.light-drop-hide-cursor * { cursor: none !important; }
+.light-drop-hide-cursor input,
+.light-drop-hide-cursor textarea,
+.light-drop-hide-cursor select,
+.light-drop-hide-cursor [contenteditable="true"] { cursor: auto !important; }
 
 /* ---------- Liquid Glass floating dock (see src/components/navbar.tsx) ---------- */
 

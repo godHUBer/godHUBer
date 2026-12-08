@@ -17,8 +17,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
-import { createLiquidGlass } from "@/lib/liquid-glass.js";
+import { createContext, useContext, useRef, type ReactNode } from "react";
 
 // Hovering the dock enlarges nearby items, like the original magnifying dock.
 // Scale is a transform, so layout and centring never shift.
@@ -69,12 +68,6 @@ const SEPARATOR_CLASS =
   "mx-0 h-5 w-px shrink-0 self-center bg-white/15 min-[380px]:mx-0.5 sm:h-6";
 
 export default function Navbar() {
-  const dockRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!dockRef.current) return;
-    const glass = createLiquidGlass(dockRef.current);
-    return () => glass.destroy();
-  }, []);
   const mouseX = useMotionValue(Infinity);
   const socials = Object.entries(DATA.contact.social).filter(
     ([, social]) => social.navbar
@@ -84,8 +77,6 @@ export default function Navbar() {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <DockPointerContext.Provider value={mouseX}>
       <nav
-        ref={dockRef}
-        data-glass
         aria-label="Primary"
         onPointerMove={(e) => {
           if (e.pointerType === "mouse") mouseX.set(e.clientX);

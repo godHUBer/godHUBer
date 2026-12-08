@@ -111,7 +111,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
+      image: `${BASE_PATH}/projects/site-shelf.png`,
       video: "",
     },
     {
